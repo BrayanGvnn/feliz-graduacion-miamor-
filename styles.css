@@ -1,0 +1,977 @@
+:root {
+    --main-color: #6a8d73;
+    --secondary-color: #dda288;
+    --accent-color: #f4e3b2;
+    --background-color: #f8f3eb;
+    --paper-color: #fff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color: #e3d5ca;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1500px;
+    background-color: var(--background-color);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(106, 141, 115, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(221, 162, 136, 0.07) 0%, transparent 20%),
+        radial-gradient(circle at 50% 50%, rgba(244, 227, 178, 0.03) 0%, transparent 30%);
+    font-family: 'Montserrat', sans-serif;
+    color: #5d4037;
+    overflow-x: hidden;
+}
+
+.book {
+    width: 90%;
+    max-width: 800px;
+    height: 85vh;
+    max-height: 700px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+
+.cover, .page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transition: transform 1s ease;
+    transform-style: preserve-3d;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.cover {
+    z-index: 10;
+    transform: rotateY(0deg);
+    background-color: #e0e6de;
+    background-image: 
+        linear-gradient(45deg, rgba(106, 141, 115, 0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(106, 141, 115, 0.1) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(106, 141, 115, 0.1) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(106, 141, 115, 0.1) 75%);
+    background-size: 20px 20px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    text-align: center;
+}
+
+.cover-content {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-color);
+}
+
+.cover-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem;
+    color: var(--main-color);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.1);
+}
+
+.cover-icon {
+    font-size: 4rem;
+    color: var(--main-color);
+    margin: 20px 0;
+    animation: sway 3s ease-in-out infinite;
+}
+
+/* Botón abrir carta */
+.open-button-container {
+    position: absolute;
+    bottom: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.open-button {
+    background-color: var(--main-color);
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(106, 141, 115, 0.3);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+    animation: pulse 2s infinite;
+}
+
+.open-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(106, 141, 115, 0.4);
+}
+
+.open-text {
+    margin-top: 10px;
+    font-style: italic;
+    color: var(--secondary-color);
+    animation: fadeIn 1.5s;
+}
+
+.page {
+    z-index: 5;
+    background: var(--paper-color);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    padding: 40px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Efecto de papel con textura */
+.page:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="white" /><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(227, 213, 202, 0.05)" stroke-width="0.5"/></svg>');
+    pointer-events: none;
+}
+
+.page-content {
+    position: relative;
+    z-index: 1;
+}
+
+.paper-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%),
+        linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+/* Bordes decorativos animados */
+.border-decoration {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    pointer-events: none;
+    animation: border-glow 3s linear infinite;
+}
+
+@keyframes border-glow {
+    0% {
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Hojas decorativas en varios lugares */
+.leaf {
+    position: absolute;
+    width: 30px;
+    height: 15px;
+    background-color: var(--main-color);
+    opacity: 0.2;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.leaf:before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background-color: var(--secondary-color);
+    top: 15px;
+    left: 14px;
+}
+
+.leaf-1 { top: 10%; left: 5%; transform: rotate(30deg); animation: sway 7s ease-in-out infinite; }
+.leaf-2 { top: 15%; right: 8%; transform: rotate(-20deg); animation: sway 6s ease-in-out infinite 0.5s; }
+.leaf-3 { top: 50%; left: 3%; transform: rotate(15deg); animation: sway 8s ease-in-out infinite 1s; }
+.leaf-4 { top: 70%; right: 5%; transform: rotate(-10deg); animation: sway 7.5s ease-in-out infinite 1.5s; }
+.leaf-5 { top: 85%; left: 8%; transform: rotate(25deg); animation: sway 6.5s ease-in-out infinite 2s; }
+
+/* Hojas cayendo */
+.falling-leaf {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: rgba(106, 141, 115, 0.8);
+    border-radius: 50%;
+    animation: falling-leaves 5s linear infinite;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.falling-leaf:nth-child(odd) {
+    background-color: rgba(221, 162, 136, 0.8);
+}
+
+.falling-leaf:nth-child(even) {
+    background-color: rgba(244, 227, 178, 0.8);
+}
+
+.corner-decoration {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.corner-top-left {
+    top: 10px;
+    left: 10px;
+    border-top: 2px solid var(--border-color);
+    border-left: 2px solid var(--border-color);
+}
+
+.corner-top-right {
+    top: 10px;
+    right: 10px;
+    border-top: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
+}
+
+.corner-bottom-left {
+    bottom: 10px;
+    left: 10px;
+    border-bottom: 2px solid var(--border-color);
+    border-left: 2px solid var(--border-color);
+    transform: translateY(10px);
+}
+
+.corner-bottom-right {
+    bottom: 50px;
+    right: 10px;
+    border-bottom: 2px solid var(--border-color);
+    border-right: 2px solid var(--border-color);
+    transform: translateY(10px);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.header:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 25%;
+    width: 50%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-color), transparent);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--main-color);
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.date {
+    font-style: italic;
+    letter-spacing: 1px;
+    color: var(--secondary-color);
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+.first-letter {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.8rem;
+    float: left;
+    line-height: 1;
+    margin-right: 12px;
+    color: var(--main-color);
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    text-align: right;
+    margin-top: 40px;
+    position: relative;
+}
+
+.signature:before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: 0;
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(to left, var(--border-color), transparent);
+}
+
+.heart {
+    color: var(--secondary-color);
+    animation: pulse 1.5s infinite;
+}
+
+.flower-decoration {
+    position: absolute;
+    font-size: 1.5rem;
+    color: rgba(106, 141, 115, 0.3);
+    z-index: 2;
+}
+
+.flower-1 { top: 20px; left: 20px; transform: rotate(-20deg); }
+.flower-2 { top: 20px; right: 20px; transform: rotate(20deg); }
+.flower-3 { bottom: 10px; left: 20px; transform: rotate(20deg); transform: translateY(30px);}
+.flower-4 { bottom: 10px; right: 20px; transform: rotate(-20deg); z-index: 1; transform: translateY(30px);}
+
+.photo-space {
+    width: 200px;
+    height: 200px;
+    background-color: #f8f3eb;
+    border: 5px solid #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-style: italic;
+    color: var(--secondary-color);
+    position: relative;
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="50" font-size="30" fill="rgba(106, 141, 115, 0.5)">🎓</text></svg>');
+    background-size: cover;
+    background-position: center;
+}
+
+.photo-space:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.photo-space:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo-space:nth-child(even):hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.close-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: var(--main-color);
+    cursor: pointer;
+    z-index: 15;
+    background-color: rgba(255,255,255,0.9);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.close-button:hover {
+    transform: scale(1.1);
+}
+
+.dots-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle, var(--border-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 2rem;
+    color: var(--main-color);
+    opacity: 0.8;
+    transform: rotate(15deg);
+    animation: float 8s ease-in-out infinite, glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+}
+
+.sticker-graduation {
+    content: '🎓';
+    font-size: 3rem;
+    color: var(--secondary-color);
+    animation: float 10s ease-in-out infinite;
+}
+
+.sticker-heart {
+    content: '❤️';
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    animation: float 9s ease-in-out infinite;
+}
+
+/* Estilo para las figuras superpuestas en la portada */
+.sticker {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.8;
+    animation: float 6s ease-in-out infinite;
+}
+
+.sticker-1 {
+    top: 10%;
+    left: 15%;
+    font-size: 3rem;
+    color: #6a8d73;
+}
+
+.sticker-2 {
+    top: 20%;
+    right: 10%;
+    font-size: 2.5rem;
+    color: #dda288;
+}
+
+.sticker-3 {
+    bottom: 15%;
+    left: 15%;
+    font-size: 2.8rem;
+    color: #f4e3b2;
+}
+
+.sticker-4 {
+    bottom: 10%;
+    right: 15%;
+    font-size: 3rem;
+    color: #e3d5ca;
+}
+
+/* Animación de movimiento flotante */
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Contenedor de stickers */
+.sticker-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Efectos de volver a la portada */
+.return-hint {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes sway {
+    0% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(-5deg); }
+}
+
+@keyframes falling-leaves {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Partículas brillantes */
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: particle-move 10s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes particle-move {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(50px, 100px);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-50px, 200px);
+        opacity: 0.7;
+    }
+}
+
+/* Estado abierto del libro */
+.open .cover {
+    transform: rotateY(-180deg);
+}
+
+.open .return-hint {
+    display: block;
+    opacity: 1;
+}
+
+/* Efecto de escritura */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+.typing-effect {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid var(--main-color);
+    animation: typing 4s steps(40, end), blink 0.5s step-end infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .book {
+        height: auto;
+        min-height: 500px;
+    }
+    
+    .cover, .page {
+        padding: 20px;
+    }
+    
+    .cover-title {
+        font-size: 1.8rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .content {
+        font-size: 1rem;
+    }
+    
+    .photo-space {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .open-button {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    
+    .open-button-container {
+        bottom: 30px;
+    }
+}
+
+/* Media queries mejorados para dispositivos móviles */
+@media (max-width: 768px) {
+    .book {
+        width: 95%;
+        height: auto;
+        min-height: 85vh;
+        margin: 20px auto;
+    }
+    
+    .cover, .page {
+        padding: 15px;
+    }
+    
+    .cover-content {
+        padding: 20px;
+    }
+    
+    .cover-title {
+        font-size: 1.6rem;
+    }
+    
+    .cover-icon {
+        font-size: 3rem;
+        margin: 15px 0;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .content {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .first-letter {
+        font-size: 2.8rem;
+    }
+    
+    .signature {
+        font-size: 1.6rem;
+        margin-top: 30px;
+    }
+    
+    .photo-space {
+        width: 120px;
+        height: 120px;
+        margin: 0 5px 20px;
+    }
+    
+    .open-button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .open-button-container {
+        bottom: 25px;
+    }
+    
+    .flower-decoration {
+        font-size: 1.2rem;
+    }
+    
+    .close-button {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+        top: 15px;
+        right: 15px;
+    }
+    
+    .border-decoration {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+    }
+    
+    .corner-decoration {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .return-hint {
+        font-size: 0.8rem;
+        padding: 8px 15px;
+    }
+}
+
+/* Media query para dispositivos muy pequeños */
+@media (max-width: 480px) {
+    .book {
+        width: 98%;
+        min-height: 90vh;
+    }
+    
+    .cover, .page {
+        padding: 10px;
+    }
+    
+    .cover-content {
+        padding: 15px;
+    }
+    
+    .cover-title {
+        font-size: 1.4rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .date {
+        font-size: 0.8rem;
+    }
+    
+    .content {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+    
+    .photo-space {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 15px;
+    }
+    
+    .sticker {
+        font-size: 1.5rem;
+    }
+    
+    .sticker-graduation {
+        font-size: 2rem;
+    }
+    
+    .sticker-heart {
+        font-size: 1.8rem;
+    }
+    
+    /* Ajustar el layout de las fotos para móviles */
+    div[style*="display: flex; justify-content: space-around"] {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    div[style*="display: flex; justify-content: space-around"] .photo-space {
+        margin-bottom: 15px;
+        width: 160px;
+        height: 160px;
+    }
+    
+    .signature {
+        font-size: 1.4rem;
+    }
+    
+    .first-letter {
+        font-size: 2.2rem;
+    }
+    
+    /* Reducir márgenes y espaciados */
+    .header {
+        margin-bottom: 20px;
+    }
+    
+    .content p {
+        margin-bottom: 12px;
+    }
+}
+
+/* Optimizar para dispositivos en orientación landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+    .book {
+        height: auto;
+        min-height: 95vh;
+        margin: 10px auto;
+    }
+    
+    .cover-content {
+        padding: 15px;
+    }
+    
+    .cover-title {
+        margin-bottom: 10px;
+    }
+    
+    .cover-icon {
+        margin: 10px 0;
+    }
+    
+    .open-button-container {
+        bottom: 15px;
+    }
+    
+    .page {
+        padding: 15px;
+    }
+    
+    .header {
+        margin-bottom: 15px;
+    }
+    
+    .photo-space {
+        height: 110px;
+        margin-bottom: 15px;
+    }
+    
+    .content {
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+}
+
+/* Añadir este código a tu archivo CSS para mejorar las fotos */
+
+/* Mejor apariencia para los espacios de fotos */
+.photo-space {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background-color: #f8f3eb;
+    border: 5px solid #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin: 0 auto 30px;
+    background-size: cover !important;
+    background-position: center !important;
+    overflow: hidden;
+    transform: rotate(-2deg);
+    transition: all 0.3s ease !important;
+}
+
+.photo-space:before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 10px;
+    background-color: rgba(106, 141, 115, 0.2);
+    border-radius: 5px 5px 0 0;
+}
+
+.photo-space:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.photo-space:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo-space:nth-child(even):hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Crear contenedor flexible para las fotos */
+.photo-container {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+/* Media queries para fotos en dispositivos móviles */
+@media (max-width: 480px) {
+    .photo-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .photo-space {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 20px;
+    }
+}
+
+/* Media queries para pantallas medianas */
+@media (min-width: 481px) and (max-width: 768px) {
+    .photo-space {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* Orientación landscape en móviles */
+@media (max-height: 500px) and (orientation: landscape) {
+    .photo-container {
+        flex-direction: row;
+    }
+    
+    .photo-space {
+        width: 120px;
+        height: 120px;
+        margin: 0 10px;
+    }
+}
