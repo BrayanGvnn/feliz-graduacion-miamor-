@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const size = Math.random() * 10 + 5;
         
         // Color aleatorio (tonos verdes y dorados)
-        const colors = ['#6a8d73', '#dda288', '#f4e3b2', '#e3d5ca'];
+        const colors = ['#8d6a6a', '#dda288', '#f4e3b2', '#e3d5ca'];
         const color = colors[Math.floor(Math.random() * colors.length)];
         
         sparkle.style.left = posX + 'px';
@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded', function() {
         touchHint.style.bottom = '10px';
         touchHint.style.right = '10px';
         touchHint.style.backgroundColor = 'rgba(255,255,255,0.8)';
-        touchHint.style.color = '#6a8d73';
+        touchHint.style.color = '#8d6a6a';
         touchHint.style.width = '25px';
         touchHint.style.height = '25px';
         touchHint.style.borderRadius = '50%';
@@ -448,7 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Configuración de las hojas
     const leafColors = [
-        "rgba(106, 141, 115, 0.8)", // Verde
+        "rgba(141, 106, 106, 0.8)", // Verde
         "rgba(221, 162, 136, 0.8)", // Marrón claro
         "rgba(244, 227, 178, 0.8)", // Amarillo claro
     ];
